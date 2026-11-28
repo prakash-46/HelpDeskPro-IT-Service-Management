@@ -1,0 +1,355 @@
+:root {
+    --hdp-primary: #0d6efd;
+    --hdp-indigo: #4f46e5;
+    --hdp-cyan: #0284c7;
+    --hdp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+    background: linear-gradient(180deg, #f4f7fb 0%, #eef2f7 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ===== Global Navbar Animations ===== */
+.navbar {
+    position: relative;
+    background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0d6efd, #38bdf8, #6366f1, #0d6efd);
+    background-size: 250% 100%;
+    animation: navGradientSlide 6s linear infinite;
+}
+
+.navbar-brand {
+    letter-spacing: -0.2px;
+    transition: transform 0.25s var(--hdp-ease), opacity 0.2s ease;
+}
+
+.navbar-brand:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+}
+
+.navbar .nav-link {
+    position: relative;
+    transition: color 0.2s ease, transform 0.2s var(--hdp-ease);
+}
+
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.4rem;
+    right: 0.4rem;
+    bottom: 2px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s var(--hdp-ease);
+    border-radius: 2px;
+}
+
+.navbar .nav-link:hover {
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+.navbar .nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+.navbar .badge.bg-danger {
+    animation: urgentPulse 2s infinite;
+}
+
+/* ===== Page & Card Entrance ===== */
+.container.py-4 {
+    animation: pageFadeUp 0.55s var(--hdp-ease) both;
+}
+
+.card {
+    transition: transform 0.28s var(--hdp-ease), box-shadow 0.28s var(--hdp-ease);
+}
+
+/* ===== KPI Cards (Admin / Tech / Employee / Reports) ===== */
+.kpi-card {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+    opacity: 0;
+    animation: cardFadeUp 0.55s var(--hdp-ease) forwards;
+}
+
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--hdp-primary), var(--hdp-cyan));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--hdp-ease);
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.11);
+}
+
+.kpi-card:hover::before {
+    transform: scaleX(1);
+}
+
+.row > [class*="col-"]:nth-child(1) .kpi-card { animation-delay: 0.05s; }
+.row > [class*="col-"]:nth-child(2) .kpi-card { animation-delay: 0.12s; }
+.row > [class*="col-"]:nth-child(3) .kpi-card { animation-delay: 0.19s; }
+.row > [class*="col-"]:nth-child(4) .kpi-card { animation-delay: 0.26s; }
+.row > [class*="col-"]:nth-child(5) .kpi-card { animation-delay: 0.33s; }
+
+/* ===== Tables & List Rows ===== */
+.table tbody tr {
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--hdp-ease);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(13, 110, 253, 0.045);
+    box-shadow: inset 3px 0 0 var(--hdp-primary);
+}
+
+.row-animate {
+    opacity: 0;
+    animation: rowSlideIn 0.42s var(--hdp-ease) forwards;
+}
+
+.list-group-item {
+    transition: background-color 0.2s ease, transform 0.2s var(--hdp-ease);
+}
+
+.list-group-item:hover {
+    background-color: rgba(13, 110, 253, 0.03);
+}
+
+/* ===== Badges, Alerts & Buttons ===== */
+.badge.bg-danger {
+    animation: urgentPulse 2.2s infinite;
+}
+
+.alert {
+    border-radius: 10px;
+    animation: alertSlideDown 0.4s var(--hdp-ease) both;
+}
+
+.btn {
+    transition: transform 0.18s var(--hdp-ease), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1.5px);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-primary:hover:not(:disabled) {
+    box-shadow: 0 6px 16px rgba(13, 110, 253, 0.28);
+}
+
+.btn-success:hover:not(:disabled) {
+    box-shadow: 0 6px 16px rgba(25, 135, 84, 0.26);
+}
+
+.btn-dark:hover:not(:disabled) {
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.24);
+}
+
+.form-control,
+.form-select {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--hdp-primary);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.16);
+}
+
+/* ===== Animated Login, Landing & Register Pages ===== */
+.login-bg {
+    background: linear-gradient(135deg, #eef2ff 0%, #f4f6f9 50%, #e0ecff 100%);
+    overflow-x: hidden;
+}
+
+.login-card {
+    border-radius: 18px;
+    animation: cardFadeUp 0.65s var(--hdp-ease) forwards;
+}
+
+.brand-panel {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #0d6efd, #0a3d91, #1e40af, #0284c7);
+    background-size: 300% 300%;
+    animation: gradientFlow 10s ease infinite;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    filter: blur(2px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.orb-1 {
+    width: 180px;
+    height: 180px;
+    top: -45px;
+    right: -45px;
+    animation: floatOrb 7s ease-in-out infinite;
+}
+
+.orb-2 {
+    width: 130px;
+    height: 130px;
+    bottom: -35px;
+    left: -30px;
+    animation: floatOrb 9s ease-in-out infinite reverse;
+}
+
+.orb-3 {
+    width: 75px;
+    height: 75px;
+    bottom: 90px;
+    right: 30px;
+    animation: floatOrb 6s ease-in-out 1s infinite;
+}
+
+.pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #4ade80;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    animation: pulseRing 2s infinite;
+}
+
+.feature-pill {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.feature-pill:hover {
+    transform: translateX(5px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.stagger-1 { opacity: 0; animation: fadeSlideIn 0.5s ease 0.10s forwards; }
+.stagger-2 { opacity: 0; animation: fadeSlideIn 0.5s ease 0.20s forwards; }
+.stagger-3 { opacity: 0; animation: fadeSlideIn 0.5s ease 0.30s forwards; }
+.stagger-4 { opacity: 0; animation: fadeSlideIn 0.5s ease 0.40s forwards; }
+
+.animated-input {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.btn-animated:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(13, 110, 253, 0.28);
+}
+
+.shake-error {
+    animation: shake 0.45s ease;
+}
+
+/* ===== Keyframes ===== */
+@keyframes navGradientSlide {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 250% 50%; }
+}
+
+@keyframes gradientFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatOrb {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-16px) scale(1.06); }
+}
+
+@keyframes pageFadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardFadeUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes rowSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes alertSlideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseRing {
+    0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+    70%  { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+@keyframes urgentPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.45); }
+    50%      { box-shadow: 0 0 0 6px rgba(220, 53, 69, 0); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
