@@ -26,12 +26,12 @@ public class AppStartupListener implements ServletContextListener {
             authService.ensureDefaultAccount("Priya Sharma", "employee@helpdeskpro.com", "Employee@123", "EMPLOYEE", 2);
 
             // Problem-based specialist technicians (password: Tech@123)
-            authService.ensureDefaultAccount("Arun Kumar",  "tech@helpdeskpro.com",          "Tech@123", "TECHNICIAN", 1, hardwareId);
-            authService.ensureDefaultAccount("Karthik Nair","software.tech@helpdeskpro.com", "Tech@123", "TECHNICIAN", 1, softwareId);
-            authService.ensureDefaultAccount("Divya Menon", "network.tech@helpdeskpro.com",  "Tech@123", "TECHNICIAN", 1, networkId);
-            authService.ensureDefaultAccount("Vikram Rao",  "security.tech@helpdeskpro.com", "Tech@123", "TECHNICIAN", 1, securityId);
-            authService.ensureDefaultAccount("Meena Iyer",  "email.tech@helpdeskpro.com",    "Tech@123", "TECHNICIAN", 1, emailId);
-            authService.ensureDefaultAccount("Suresh Babu", "printer.tech@helpdeskpro.com",  "Tech@123", "TECHNICIAN", 1, printerId);
+            authService.ensureDefaultAccount("Adithiya P",  "tech@helpdeskpro.com",          "Tech@123", "TECHNICIAN", 1, hardwareId);
+            authService.ensureDefaultAccount("Kanya P",     "software.tech@helpdeskpro.com", "Tech@123", "TECHNICIAN", 1, softwareId);
+            authService.ensureDefaultAccount("Prakash K",   "network.tech@helpdeskpro.com",  "Tech@123", "TECHNICIAN", 1, networkId);
+            authService.ensureDefaultAccount("Sasikumar K", "security.tech@helpdeskpro.com", "Tech@123", "TECHNICIAN", 1, securityId);
+            authService.ensureDefaultAccount("Prakanya P",  "email.tech@helpdeskpro.com",    "Tech@123", "TECHNICIAN", 1, emailId);
+            authService.ensureDefaultAccount("Kishore K",   "printer.tech@helpdeskpro.com",  "Tech@123", "TECHNICIAN", 1, printerId);
 
             System.out.println("[HelpDeskPro] Default accounts and category specialists verified.");
         } catch (Exception e) {

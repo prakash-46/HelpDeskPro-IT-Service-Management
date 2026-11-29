@@ -1,0 +1,45 @@
+# HelpDeskPro - Enterprise IT Service Desk & Incident Management System
+
+> **Report. Assign. Resolve. Improve.**
+> Full-stack Java Web (MVC) ITSM platform built with **Jakarta Servlets, JSP, JSTL, JDBC, MySQL 8, Bootstrap 5, and Chart.js**.
+
+## Key Features
+* **RBAC & Security:** Employee, Technician, and Admin portals with jBCrypt password hashing, ordered Servlet Filters (EncodingFilter -> CsrfFilter -> AuthenticationFilter -> AuthorizationFilter), PreparedStatement queries, JSTL XSS escaping, and IDOR checks.
+* **Incident & SLA Engine:** Auto-generated INC-YYYY-XXXX ticket numbers, priority-based SLA deadlines (CRITICAL, HIGH, MEDIUM, LOW), overdue detection, and full audit history.
+* **Problem-Based Specialist Routing:** Category-matched specialist routing across Hardware, Software, Network, Access & Security, Email & Collaboration, and Printer & Peripherals.
+* **ACID Transactions & Notes:** Multi-table atomic JDBC transactions (	ickets, 	icket_assignments, 	icket_history, 
+otifications), public replies, and SQL-filtered Internal IT Notes.
+* **Notifications, Feedback & Analytics:** Unread alert badges, 1-5 star employee ratings, Chart.js KPI dashboards, Technician Leaderboard, and CSV export.
+
+## Tech Stack
+* **Backend:** Java 17+, Jakarta Servlet 6.0, JDBC, jBCrypt 0.4, JUnit 5
+* **Frontend:** HTML5, CSS3 Animations, JavaScript (ES6+), JSP, JSTL 3.0, Bootstrap 5.3, Chart.js 4.4
+* **Database & Server:** MySQL 8.0 (13 normalized tables), Apache Tomcat 10.1, Apache Maven 3.9
+
+## Local Setup
+1. Run database/schema.sql, database/sample_data.sql, and database/migrate_specialty.sql in MySQL 8.
+2. Copy src/main/resources/db.properties.example to src/main/resources/db.properties and set your MySQL password.
+3. Run mvn clean package and deploy 	arget/HelpDeskPro.war to Apache Tomcat 10.1 (http://localhost:8080/HelpDeskPro/).
+
+## Application Screenshots
+
+### Animated Login
+![Animated Login](docs/screenshots/01-animated-login.png)
+
+### Employee Portal
+![Employee Portal](docs/screenshots/02-employee-portal.png)
+
+### Raise Incident
+![Raise Incident](docs/screenshots/03-raise-incident.png)
+
+### Admin Command Center
+![Admin Command Center](docs/screenshots/04-admin-command-center.png)
+
+### Manage Technicians
+![Manage Technicians](docs/screenshots/05-manage-technicians.png)
+
+### Ticket Details
+![Ticket Details](docs/screenshots/06-ticket-details.png)
+
+### Reports Kpi
+![Reports Kpi](docs/screenshots/07-reports-kpi.png)
