@@ -1,5 +1,21 @@
 # HelpDeskPro - Enterprise IT Service Desk & Incident Management System
 
+## 🌐 Live Demo & Video Walkthrough
+
+- **Live Application:** [https://helpdeskpro-it-service-management.onrender.com](https://helpdeskpro-it-service-management.onrender.com)
+- **Video Demo:** *(Drag and drop your `.mp4` demo video directly into the GitHub README editor to embed the player here)*
+
+> **Note:** Hosted on Render's free tier—if the service has been idle, the first request may take ~40–50 seconds to wake up.
+
+### 🔑 Demo Login Credentials
+
+| Role | Email | Password | Capabilities |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@helpdeskpro.com` | `Admin@123` | Manage users, assign technicians, monitor SLA compliance, view analytics |
+| **Employee** | `employee@helpdeskpro.com` | `Employee@123` | Raise incidents & service requests, track status, verify resolution |
+| **Technician (Hardware)** | `tech@helpdeskpro.com` | `Tech@123` | Resolve assigned hardware tickets, log root-cause notes, manage queue |
+
+
 > **Report. Assign. Resolve. Improve.**
 > Full-stack Java Web (MVC) ITSM platform built with **Jakarta Servlets, JSP, JSTL, JDBC, MySQL 8, Bootstrap 5, and Chart.js**.
 
