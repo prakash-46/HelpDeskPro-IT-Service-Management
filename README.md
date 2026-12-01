@@ -23,23 +23,26 @@ otifications), public replies, and SQL-filtered Internal IT Notes.
 
 ## Application Screenshots
 
-### Animated Login
-![Animated Login](docs/screenshots/01-animated-login.png)
+### login portal
+![login portal](docs/screenshots/01-login-portal.png)
 
-### Employee Portal
-![Employee Portal](docs/screenshots/02-employee-portal.png)
+### employee dashboard
+![employee dashboard](docs/screenshots/02-employee-dashboard.png)
 
-### Raise Incident
-![Raise Incident](docs/screenshots/03-raise-incident.png)
+### create ticket form
+![create ticket form](docs/screenshots/03-create-ticket-form.png)
 
-### Admin Command Center
-![Admin Command Center](docs/screenshots/04-admin-command-center.png)
+### admin command center
+![admin command center](docs/screenshots/04-admin-command-center.png)
 
-### Manage Technicians
-![Manage Technicians](docs/screenshots/05-manage-technicians.png)
+### manage technicians
+![manage technicians](docs/screenshots/05-manage-technicians.png)
 
-### Ticket Details
-![Ticket Details](docs/screenshots/06-ticket-details.png)
+### technician workspace
+![technician workspace](docs/screenshots/06-technician-workspace.png)
 
-### Reports Kpi
-![Reports Kpi](docs/screenshots/07-reports-kpi.png)
+### ticket detail history
+![ticket detail history](docs/screenshots/07-ticket-detail-history.png)
+
+### reports kpis analytics
+![reports kpis analytics](docs/screenshots/08-reports-kpis-analytics.png)
