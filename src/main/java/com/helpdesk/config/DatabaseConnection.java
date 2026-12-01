@@ -20,9 +20,9 @@ public final class DatabaseConnection {
                 throw new IllegalStateException("db.properties not found on classpath. Copy db.properties.example to db.properties.");
             }
             props.load(in);
-            URL = props.getProperty("db.url");
-            USERNAME = props.getProperty("db.username");
-            PASSWORD = props.getProperty("db.password");
+            URL = (System.getenv("DB_URL") != null && !System.getenv("DB_URL").isBlank() ? System.getenv("DB_URL") : props.getProperty("db.url"));
+            USERNAME = (System.getenv("DB_USER") != null && !System.getenv("DB_USER").isBlank() ? System.getenv("DB_USER") : props.getProperty("db.username"));
+            PASSWORD = (System.getenv("DB_PASSWORD") != null && !System.getenv("DB_PASSWORD").isBlank() ? System.getenv("DB_PASSWORD") : props.getProperty("db.password"));
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (IOException | ClassNotFoundException e) {
             throw new ExceptionInInitializerError("Failed to initialize database configuration: " + e.getMessage());
