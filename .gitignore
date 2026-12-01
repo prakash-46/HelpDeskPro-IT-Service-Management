@@ -6,3 +6,8 @@ target/
 *.iml
 src/main/resources/db.properties
 deploy.ps1
+!docs/
+!docs/screenshots/
+!docs/screenshots/*
+!database/
+!database/*.sql
