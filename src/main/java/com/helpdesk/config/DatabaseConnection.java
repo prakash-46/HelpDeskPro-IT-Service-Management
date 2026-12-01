@@ -16,13 +16,12 @@ public final class DatabaseConnection {
     static {
         Properties props = new Properties();
         try (InputStream in = DatabaseConnection.class.getClassLoader().getResourceAsStream("db.properties")) {
-            if (in == null) {
-                throw new IllegalStateException("db.properties not found on classpath. Copy db.properties.example to db.properties.");
+            if (in != null) {
+                props.load(in);
             }
-            props.load(in);
-            URL = (System.getenv("DB_URL") != null && !System.getenv("DB_URL").isBlank() ? System.getenv("DB_URL") : props.getProperty("db.url"));
-            USERNAME = (System.getenv("DB_USER") != null && !System.getenv("DB_USER").isBlank() ? System.getenv("DB_USER") : props.getProperty("db.username"));
-            PASSWORD = (System.getenv("DB_PASSWORD") != null && !System.getenv("DB_PASSWORD").isBlank() ? System.getenv("DB_PASSWORD") : props.getProperty("db.password"));
+            URL = resolveConfig("DB_URL", "db.url", props);
+            USERNAME = resolveConfig("DB_USER", "db.user", props, "db.username");
+            PASSWORD = resolveConfig("DB_PASSWORD", "db.password", props);
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (IOException | ClassNotFoundException e) {
             throw new ExceptionInInitializerError("Failed to initialize database configuration: " + e.getMessage());
@@ -30,6 +29,30 @@ public final class DatabaseConnection {
     }
 
     private DatabaseConnection() {
+    }
+
+    private static String resolveConfig(String envKey, String propKey, Properties props, String... fallbackKeys) {
+        String envVal = System.getenv(envKey);
+        if (envVal != null && !envVal.isBlank()) {
+            return envVal.trim();
+        }
+        String sysVal = System.getProperty(envKey);
+        if (sysVal != null && !sysVal.isBlank()) {
+            return sysVal.trim();
+        }
+        String propVal = props.getProperty(propKey);
+        if (propVal != null && !propVal.isBlank()) {
+            return propVal.trim();
+        }
+        if (fallbackKeys != null) {
+            for (String key : fallbackKeys) {
+                String alt = props.getProperty(key);
+                if (alt != null && !alt.isBlank()) {
+                    return alt.trim();
+                }
+            }
+        }
+        return null;
     }
 
     public static Connection getConnection() throws SQLException {
