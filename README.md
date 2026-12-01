@@ -26,8 +26,8 @@ otifications), public replies, and SQL-filtered Internal IT Notes.
 ### login portal
 ![login portal](docs/screenshots/01-login-portal.png)
 
-### employee dashboard
-![employee dashboard](docs/screenshots/02-employee-dashboard.png)
+### employee portal
+![employee portal](docs/screenshots/02-employee-portal.png)
 
 ### create ticket form
 ![create ticket form](docs/screenshots/03-create-ticket-form.png)
