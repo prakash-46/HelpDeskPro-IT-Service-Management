@@ -38,26 +38,26 @@ otifications), public replies, and SQL-filtered Internal IT Notes.
 
 ## Application Screenshots
 
-### login portal
+### Login portal
 ![login portal](docs/screenshots/01-login-portal.png)
 
-### employee portal
+### Employee portal
 ![employee portal](docs/screenshots/02-employee-portal.png)
 
-### create ticket form
+### Create ticket form
 ![create ticket form](docs/screenshots/03-create-ticket-form.png)
 
-### admin command center
+### Admin command center
 ![admin command center](docs/screenshots/04-admin-command-center.png)
 
-### manage technicians
+### Manage technicians
 ![manage technicians](docs/screenshots/05-manage-technicians.png)
 
-### technician workspace
+### Technician workspace
 ![technician workspace](docs/screenshots/06-technician-workspace.png)
 
-### ticket detail history
+### Ticket detail history
 ![ticket detail history](docs/screenshots/07-ticket-detail-history.png)
 
-### reports kpis analytics
+### Reports kpis analytics
 ![reports kpis analytics](docs/screenshots/08-reports-kpis-analytics.png)
