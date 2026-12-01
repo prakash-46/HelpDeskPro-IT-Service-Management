@@ -3,7 +3,6 @@
 ## 🌐 Live Demo & Video Walkthrough
 
 - **Live Application:** [https://helpdeskpro-it-service-management.onrender.com](https://helpdeskpro-it-service-management.onrender.com)
-- **Video Demo:** *(Drag and drop your `.mp4` demo video directly into the GitHub README editor to embed the player here)*
 
 > **Note:** Hosted on Render's free tier—if the service has been idle, the first request may take ~40–50 seconds to wake up.
 
